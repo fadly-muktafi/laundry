@@ -1,0 +1,24 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration {
+    public function up(): void {
+        Schema::create('detail_transaksis', function (Blueprint $table) {
+            $table->id();
+            $table->unsignedBigInteger('id_transaksi');
+            $table->unsignedBigInteger('id_paket');
+            $table->integer('qty');
+            $table->text('keterangan')->nullable();
+            $table->foreign('id_transaksi')->references('id')->on('transaksis')->onDelete('cascade');
+            $table->foreign('id_paket')->references('id')->on('pakets')->onDelete('cascade');
+            $table->timestamps();
+        });
+    }
+
+    public function down(): void {
+        Schema::dropIfExists('detail_transaksis');
+    }
+};
