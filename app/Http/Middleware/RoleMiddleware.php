@@ -4,24 +4,30 @@ namespace App\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 
 class RoleMiddleware
 {
-    public function handle(Request $request, Closure $next, $roles = null)
+    /**
+     * Handle an incoming request.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @param  \Closure  $next
+     * @param  string  ...$roles   // misalnya: role:admin,kasir,owner
+     * @return mixed
+     */
+    public function handle(Request $request, Closure $next, ...$roles)
     {
-        $user = Auth::user();
+        $user = $request->user();
 
         if (! $user) {
             return redirect()->route('login')->with('error', 'Silakan login terlebih dahulu.');
         }
 
-        $allowed = array_filter(array_map('trim', explode(',', (string) $roles)));
-
-        if (empty($allowed) || in_array($user->role, $allowed, true)) {
+        // cek apakah role user ada dalam daftar allowed roles
+        if (in_array($user->role, $roles)) {
             return $next($request);
         }
 
-        abort(403, 'Akses ditolak.');
+        abort(403, 'Akses ditolak');
     }
 }

@@ -20,16 +20,9 @@ class MemberController extends Controller
 
     public function store(Request $request)
     {
-        $request->validate([
-            'nama' => 'required',
-            'alamat' => 'required',
-            'jenis_kelamin' => 'required|in:L,P',
-            'tlp' => 'required',
-        ]);
-
-        Member::create($request->all());
-
-        return redirect()->route('members.index')->with('success', 'Member berhasil ditambahkan');
+        $member = Member::create($request->all());
+        logActivity("Menambah Member: {$member->nama}");
+        return redirect()->route('members.index')->with('success','Member berhasil ditambahkan');
     }
 
     public function edit(Member $member)
@@ -39,21 +32,15 @@ class MemberController extends Controller
 
     public function update(Request $request, Member $member)
     {
-        $request->validate([
-            'nama' => 'required',
-            'alamat' => 'required',
-            'jenis_kelamin' => 'required|in:L,P',
-            'tlp' => 'required',
-        ]);
-
         $member->update($request->all());
-
-        return redirect()->route('members.index')->with('success', 'Member berhasil diupdate');
+        logActivity("Mengedit Member: {$member->nama}");
+        return redirect()->route('members.index')->with('success','Member berhasil diupdate');
     }
 
     public function destroy(Member $member)
     {
+        logActivity("Menghapus Member: {$member->nama}");
         $member->delete();
-        return redirect()->route('members.index')->with('success', 'Member berhasil dihapus');
+        return redirect()->route('members.index')->with('success','Member berhasil dihapus');
     }
 }

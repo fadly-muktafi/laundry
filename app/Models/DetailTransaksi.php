@@ -7,6 +7,9 @@ use Illuminate\Database\Eloquent\Model;
 
 class DetailTransaksi extends Model
 {
-    /** @use HasFactory<\Database\Factories\DetailTransaksiFactory> */
+    public function paket() {
+        return $this->belongsTo(Paket::class, 'id_paket');
+    }
+
     use HasFactory;
 }

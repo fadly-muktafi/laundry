@@ -20,15 +20,9 @@ class OutletController extends Controller
 
     public function store(Request $request)
     {
-        $request->validate([
-            'nama' => 'required',
-            'alamat' => 'required',
-            'tlp' => 'required',
-        ]);
-
-        Outlet::create($request->all());
-
-        return redirect()->route('outlets.index')->with('success', 'Outlet berhasil ditambahkan');
+        $outlet = Outlet::create($request->all());
+        logActivity("Menambah Outlet: {$outlet->nama}");
+        return redirect()->route('outlets.index')->with('success','Outlet berhasil ditambahkan');
     }
 
     public function edit(Outlet $outlet)
@@ -38,20 +32,15 @@ class OutletController extends Controller
 
     public function update(Request $request, Outlet $outlet)
     {
-        $request->validate([
-            'nama' => 'required',
-            'alamat' => 'required',
-            'tlp' => 'required',
-        ]);
-
         $outlet->update($request->all());
-
-        return redirect()->route('outlets.index')->with('success', 'Outlet berhasil diupdate');
+        logActivity("Mengedit Outlet: {$outlet->nama}");
+        return redirect()->route('outlets.index')->with('success','Outlet berhasil diupdate');
     }
 
     public function destroy(Outlet $outlet)
     {
+        logActivity("Menghapus Outlet: {$outlet->nama}");
         $outlet->delete();
-        return redirect()->route('outlets.index')->with('success', 'Outlet berhasil dihapus');
+        return redirect()->route('outlets.index')->with('success','Outlet berhasil dihapus');
     }
 }

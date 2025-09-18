@@ -20,6 +20,7 @@ class AuthController extends Controller
         ]);
 
         if (Auth::attempt($credentials)) {
+            logActivity("Login berhasil: ".Auth::user()->username);
             $request->session()->regenerate();
             $role = Auth::user()->role;
 
@@ -39,6 +40,7 @@ class AuthController extends Controller
 
     public function logout(Request $request)
     {
+        logActivity("Logout: ".Auth::user()->username);
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
