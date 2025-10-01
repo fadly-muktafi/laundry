@@ -4,30 +4,25 @@ namespace App\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\Response;
+use Illuminate\Support\Facades\Auth;
 
 class RoleMiddleware
 {
     /**
      * Handle an incoming request.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  \Closure  $next
-     * @param  string  ...$roles   // misalnya: role:admin,kasir,owner
-     * @return mixed
      */
-    public function handle(Request $request, Closure $next, ...$roles)
+    public function handle(Request $request, Closure $next, $roles): Response
     {
-        $user = $request->user();
+        if (Auth::check()) {
+            // Pisahkan role menjadi array (contoh: "admin,kasir,owner")
+            $rolesArray = explode(',', $roles);
 
-        if (! $user) {
-            return redirect()->route('login')->with('error', 'Silakan login terlebih dahulu.');
+            if (in_array(Auth::user()->role, $rolesArray)) {
+                return $next($request);
+            }
         }
 
-        // cek apakah role user ada dalam daftar allowed roles
-        if (in_array($user->role, $roles)) {
-            return $next($request);
-        }
-
-        abort(403, 'Akses ditolak');
+        return redirect('/login')->with('error', 'Akses ditolak!');
     }
 }

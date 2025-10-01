@@ -9,5 +9,10 @@ class Member extends Model
 {
     protected $fillable = ['nama','alamat','jenis_kelamin','tlp'];
     
+    public function transaksis()
+    {
+        return $this->hasMany(Transaksi::class, 'id_member');
+    }
+    
     use HasFactory;
 }

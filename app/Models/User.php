@@ -18,9 +18,11 @@ class User extends Authenticatable
      * @var list<string>
      */
     protected $fillable = [
-        'name',
-        'email',
+        'nama',
+        'username',
         'password',
+        'role',
+        'id_outlet',
     ];
 
     /**
@@ -36,6 +38,11 @@ class User extends Authenticatable
     public function outlet()
     {
         return $this->belongsTo(Outlet::class, 'id_outlet');
+    }
+
+    public function transaksis()
+    {
+        return $this->hasMany(Transaksi::class, 'id_user');
     }
 
     /**

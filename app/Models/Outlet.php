@@ -9,5 +9,20 @@ class Outlet extends Model
 {
     protected $fillable = ['nama','alamat','tlp'];
     
+    public function users()
+    {
+        return $this->hasMany(User::class, 'id_outlet');
+    }
+    
+    public function pakets()
+    {
+        return $this->hasMany(Paket::class, 'id_outlet');
+    }
+    
+    public function transaksis()
+    {
+        return $this->hasMany(Transaksi::class, 'id_outlet');
+    }
+
     use HasFactory;
 }

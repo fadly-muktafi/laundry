@@ -9,7 +9,7 @@ if (!function_exists('logActivity')) {
         $user = Auth::user();
 
         ActivityLog::create([
-            'user_id'   => $user?->id,
+            'user_id'   => $user ? $user->id : null,
             'activity'  => $activity,
             'ip_address'=> request()->ip(),
             'user_agent'=> request()->header('User-Agent'),

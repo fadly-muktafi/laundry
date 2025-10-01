@@ -9,5 +9,10 @@ class Paket extends Model
 {
     protected $fillable = ['id_outlet','jenis','nama_paket','harga']; // untuk Paket
 
+    public function outlet()
+    {
+        return $this->belongsTo(Outlet::class, 'id_outlet');
+    }
+
     use HasFactory;
 }
