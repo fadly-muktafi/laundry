@@ -24,7 +24,6 @@ Route::get('/dashboard', [App\Http\Controllers\DashboardController::class, 'inde
 
 // CRUD Admin Only
 Route::middleware(['auth','role:admin'])->group(function () {
-    Route::resource('members', MemberController::class);
     Route::resource('outlets', OutletController::class);
     Route::resource('pakets', PaketController::class);
     Route::resource('users', UserController::class);
@@ -33,7 +32,8 @@ Route::middleware(['auth','role:admin'])->group(function () {
 
 // CRUD Transaksi (Admin + Kasir)
 Route::middleware(['auth','role:admin,kasir'])->group(function () {
-        Route::resource('transaksis', TransaksiController::class);
+    Route::resource('members', MemberController::class);
+    Route::resource('transaksis', TransaksiController::class);
     Route::get('/transaksis/{transaksi}/cetak', [TransaksiController::class, 'cetak'])->name('transaksis.cetak');
 });
 

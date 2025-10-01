@@ -262,43 +262,57 @@
                     </a>
                 </li>
                 <li class="sidebar-header mt-3">Manajemen</li>
+                @if(in_array(Auth::user()->role, ['admin']))
                 <li class="nav-item">
                     <a href="{{ route('outlets.index') }}" class="nav-link {{ request()->routeIs('outlets.*') ? 'active' : '' }}">
                         <i class="fas fa-store-alt"></i> Outlet
                     </a>
                 </li>
+                @endif
+                @if(in_array(Auth::user()->role, ['admin', 'kasir']))
                 <li class="nav-item">
                     <a href="{{ route('members.index') }}" class="nav-link {{ request()->routeIs('members.*') ? 'active' : '' }}">
                         <i class="fas fa-users"></i> Member
                     </a>
                 </li>
+                @endif
+                @if(in_array(Auth::user()->role, ['admin']))
                 <li class="nav-item">
                     <a href="{{ route('pakets.index') }}" class="nav-link {{ request()->routeIs('pakets.*') ? 'active' : '' }}">
                         <i class="fas fa-box"></i> Paket
                     </a>
                 </li>
+                @endif
+                @if(in_array(Auth::user()->role, ['admin']))
                 <li class="nav-item">
                     <a href="{{ route('users.index') }}" class="nav-link {{ request()->routeIs('users.*') ? 'active' : '' }}">
                         <i class="fas fa-user-cog"></i> User
                     </a>
                 </li>
+                @endif
                 <li class="sidebar-header mt-3">Layanan</li>
+                @if(in_array(Auth::user()->role, ['admin', 'kasir']))
                 <li class="nav-item">
                     <a href="{{ route('transaksis.index') }}" class="nav-link {{ request()->routeIs('transaksis.*') ? 'active' : '' }}">
                         <i class="fas fa-exchange-alt"></i> Transaksi
                     </a>
                 </li>
+                @endif
+                @if(in_array(Auth::user()->role, ['admin', 'kasir', 'owner']))
                 <li class="nav-item">
                     <a href="{{ route('laporan.index') }}" class="nav-link {{ request()->routeIs('laporan.*') ? 'active' : '' }}">
                         <i class="fas fa-file-alt"></i> Laporan
                     </a>
                 </li>
+                @endif
+                @if(in_array(Auth::user()->role, ['admin']))
                 <li class="sidebar-header mt-3">Sistem</li>
                 <li class="nav-item">
                     <a href="{{ url('/activity-logs') }}" class="nav-link {{ request()->is('activity-logs') ? 'active' : '' }}">
                         <i class="fas fa-history"></i> Activity Log
                     </a>
                 </li>
+                @endif
             </ul>
         </div>
         <div class="sidebar-overlay" id="sidebarOverlay"></div>

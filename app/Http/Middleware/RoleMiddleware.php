@@ -12,13 +12,10 @@ class RoleMiddleware
     /**
      * Handle an incoming request.
      */
-    public function handle(Request $request, Closure $next, $roles): Response
+    public function handle(Request $request, Closure $next, ...$roles): Response
     {
         if (Auth::check()) {
-            // Pisahkan role menjadi array (contoh: "admin,kasir,owner")
-            $rolesArray = explode(',', $roles);
-
-            if (in_array(Auth::user()->role, $rolesArray)) {
+            if (in_array(Auth::user()->role, $roles)) {
                 return $next($request);
             }
         }
