@@ -33,7 +33,8 @@ Route::middleware(['auth','role:admin'])->group(function () {
 
 // CRUD Transaksi (Admin + Kasir)
 Route::middleware(['auth','role:admin,kasir'])->group(function () {
-    Route::resource('transaksis', TransaksiController::class);
+        Route::resource('transaksis', TransaksiController::class);
+    Route::get('/transaksis/{transaksi}/cetak', [TransaksiController::class, 'cetak'])->name('transaksis.cetak');
 });
 
 // Laporan (Admin + Kasir + Owner)

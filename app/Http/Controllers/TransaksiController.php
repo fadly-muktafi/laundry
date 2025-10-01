@@ -6,6 +6,7 @@ use App\Models\Transaksi;
 use App\Models\DetailTransaksi;
 use App\Models\Member;
 use App\Models\Paket;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -98,5 +99,14 @@ class TransaksiController extends Controller
         logActivity("Menghapus Transaksi: {$transaksi->kode_invoice}");
         $transaksi->delete();
         return redirect()->route('transaksis.index')->with('success','Transaksi berhasil dihapus');
+    }
+
+    public function cetak(Transaksi $transaksi)
+    {
+        $transaksi->load(['member','details.paket']);
+        // Untuk generate PDF, Anda bisa menggunakan library seperti barryvdh/laravel-dompdf
+        $pdf = Pdf::loadView('transaksis.cetak', compact('transaksi'));
+        return $pdf->download('invoice-' . $transaksi->kode_invoice . '.pdf');
+        return view('transaksis.cetak', compact('transaksi'));
     }
 }

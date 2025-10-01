@@ -11,6 +11,10 @@
             <i class="fas fa-arrow-left me-2"></i>
             Kembali
         </a>
+        <a href="{{ route('transaksis.cetak', $transaksi) }}" class="btn btn-primary" target="_blank">
+            <i class="fas fa-print me-2"></i>
+            Cetak
+        </a>
     </div>
 </div>
 
